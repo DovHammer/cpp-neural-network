@@ -1,8 +1,10 @@
 #include <iostream>
+#include "HelloWorld.hh"
+
 
 int main(void){
-
-	std::cout<< "Hello World" << std::endl;
+	HelloWorld();
+	
 	return 0;
 
 
