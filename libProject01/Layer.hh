@@ -42,6 +42,21 @@ class ReLU : public Layer {
 		Vector& PropagateBackward(Vector& gradchain, double learningRate = 0.0) override;//no learning rate as there are no wieghts 
 };
 
+//Sigmid class. 1/(1+e^(-x)). Same as above but different function
+class Sigmoid : public Layer{
+
+	private:
+		double alpha;
+		double Func(double x);
+		double Deriv(double x);
+	public: 
+		Sigmoid() { alpha = 0.0;}
+		~Sigmoid() = default;
+		explicit Sigmoid(double a) { alpha = a;}
+
+		Vector& PropagateForward(Vector& in) override;
+		Vector& PropagateBackward(Vector& gradchain, double learningRate =0.0) override ; 
+};
 
 
 
