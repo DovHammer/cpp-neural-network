@@ -10,3 +10,8 @@ target_link_libraries(vectorTest Project01)
 add_test(NAME matrixTest COMMAND matrixTest)
 add_executable(matrixTest matrixTest.cc)
 target_link_libraries(matrixTest Project01)
+
+#Test Layer
+add_test(NAME layerTest COMMAND layerTest)
+add_executable(layerTest layerTest.cc)
+target_link_libraries(layerTest Project01)
