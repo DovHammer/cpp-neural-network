@@ -15,3 +15,8 @@ target_link_libraries(matrixTest Project01)
 add_test(NAME layerTest COMMAND layerTest)
 add_executable(layerTest layerTest.cc)
 target_link_libraries(layerTest Project01)
+
+#Test Linear Layer
+add_test(NAME linearLayerTest COMMAND linearLayerTest)
+add_executable(linearLayerTest linearLayerTest.cc)
+target_link_libraries(linearLayerTest Project01)

@@ -39,4 +39,14 @@ A derived class of Layer. Acts as a (leaky) ReLU
 The class is constructed by default as a standard ReLU or explicitly with a desired slope.
 Methods: Func applies the function. Deriv calculates the derivative. Overrides propogatebackward and propogateforward. Uses the chain rule.
 Tests: Tested for proper size and output of the gradient and ouput vectors. 
+##Sigmoid 
+A derived class of Layer.A logistic exponential.
+The class is constructed by default. 
+Methods: Func applies the logisitic exponential function. Deriv applies the derivative of the sigmoid. Uses the chain rule.
+Tests: Tested for proper size and output of the function and gradient output vectors.
+##Linear Layer
+A derived class from layer. Fully connected layer with a matrix for weights and a vector for biases. 
+Extra Fields: weights, a matrix of values, randomly initialized. Biases, a vector of biases, randomly initialized.
+Extra Methods: A constructor that takes the size of the layer and seed for initialization. Getters for weights and biases (returned by reference).
+
 
