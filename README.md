@@ -49,4 +49,13 @@ A derived class from layer. Fully connected layer with a matrix for weights and 
 Extra Fields: weights, a matrix of values, randomly initialized. Biases, a vector of biases, randomly initialized.
 Extra Methods: A constructor that takes the size of the layer and seed for initialization. Getters for weights and biases (returned by reference).
 
-
+###Loss Function
+A base class for the different supported loss functions. Prevides a way of measuring the error of the output of a Neural Network.
+Methods: Two virtual methods. 1) Evaluate, which evaluates the loss (scalar value). 2) Gradient, which calculates the gradient of the loss function, outputtes as a vector.
+###Least Squares
+A sub class of Loss Function which can be called to implement the least squares loss function. Outputs the sum of the squares of distances between the truth and prediction (as vectors). Explicitly, sum[(R_i_true - R_i_pred)^2]
+The gradient is -2sum[R_i_true-R_i_pred)].
+###Binary Cross Entropy
+A subclass of Loss Function, which can be called to implement the Binary Cross Entropy loss function.
+Outputs the following sum: -1/Nsum[R_i_true*lnR_i_pred + (1-R_i_true)ln(1-R_i_pred)].
+The gradient is, sum[-(R_i_true - R_i_pred)/(R_i_pred(1-R_i_pred))]

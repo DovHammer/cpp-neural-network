@@ -20,3 +20,8 @@ target_link_libraries(layerTest Project01)
 add_test(NAME linearLayerTest COMMAND linearLayerTest)
 add_executable(linearLayerTest linearLayerTest.cc)
 target_link_libraries(linearLayerTest Project01)
+
+#Test Loss Functions
+add_test(NAME lossFunctionTest COMMAND lossFunctionTest)
+add_executable(lossFunctionTest lossFunctionTest.cc)
+target_link_libraries(lossFunctionTest Project01)
