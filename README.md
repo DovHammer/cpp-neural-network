@@ -15,7 +15,7 @@ The gradient is calculated through backpropogation, which uses the chain rule on
 ###Vector
 The class is constructed by inputting a desired dimension for your vector (has a defualt constructor as well).
 It stores the elements in a standard vector.
-Methods: .size() outputs the size of the vector. One can input or access specific indices.
+Methods: .size() outputs the size of the vector. One can input or access specific indices. MakeVector takes a std::vector and turn it into a Vector. Used in Neural Network Class.
 Operations:
 InnerProduct, VectorAddition, VectorSubtraction, preform the dot product, addition, subtraction, respectivly, on two vectors of the same dimension.  VectorTimesScalar preforms scalar multiplication
 Tests: Tested for size, initialization and access, and mathematical accuracy of the operations. 
@@ -32,7 +32,7 @@ Tests: Tested for proper dimensions, initialization and access, and mathematical
 ###Layer
 Base class for other layer classes. Has a default constructor and virtual destructor.
 Stores the input response, output response, layer gradient, and downstream gradient as Vector classes.
-Methods: PropogateForward takes an input vector and returns the layers output response. PropagateBackward takes a downstream gradient and learning rate and returns the gradient for the upstream layer.
+Methods: PropagateForward takes an input vector and returns the layers output response. PropagateBackward takes a downstream gradient and learning rate and returns the gradient for the upstream layer.
 Tests: Tested for decleration.
 ###ReLU
 A derived class of Layer. Acts as a (leaky) ReLU
@@ -67,3 +67,7 @@ Methods: SetLoss which allows the user to set a loss function. The loss will be 
 Predict, which maps an input vector to an output vector using the defined network. Propagate backward, which takes the gradient of the loss and backpropogates. 
 Train, which uses downhill gradient decent to update the network paremeters and minimize the loss. 
 Get layer, a method which return a layer. Used for testing.
+
+###MainXor
+The final network which simulates the Xor gate. Uses Binary Cross Entropy loss function, ReLU for middle layers, and sigmoid for final layer (to force between 0 and 1).
+The training data was created explicitly. Network is declared and training is completed. Results in an accurate prediction (two a couple of decimal points).
