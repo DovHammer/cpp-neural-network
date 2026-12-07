@@ -34,3 +34,6 @@ double InnerProduct(Vector& a, Vector& b);
 Vector VectorAddition(Vector& a, Vector& b);
 Vector VectorSubtraction(Vector& a, Vector& b);
 Vector VectorTimesScalar(Vector& a, double b);
+
+//For NN class
+Vector MakeVector(const std::vector<double>& a);

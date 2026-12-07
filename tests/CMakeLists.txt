@@ -25,3 +25,8 @@ target_link_libraries(linearLayerTest Project01)
 add_test(NAME lossFunctionTest COMMAND lossFunctionTest)
 add_executable(lossFunctionTest lossFunctionTest.cc)
 target_link_libraries(lossFunctionTest Project01)
+
+#Test Neural Network
+add_test(NAME neuralNetworkTest COMMAND neuralNetworkTest)
+add_executable(neuralNetworkTest neuralNetworkTest.cc)
+target_link_libraries(neuralNetworkTest Project01)

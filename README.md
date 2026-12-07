@@ -59,3 +59,11 @@ The gradient is -2sum[R_i_true-R_i_pred)].
 A subclass of Loss Function, which can be called to implement the Binary Cross Entropy loss function.
 Outputs the following sum: -1/Nsum[R_i_true*lnR_i_pred + (1-R_i_true)ln(1-R_i_pred)].
 The gradient is, sum[-(R_i_true - R_i_pred)/(R_i_pred(1-R_i_pred))]
+
+###Neural Network
+Class for declaring a neural network. Uses default construction. 
+The network requires a loss function and layers. We use pointers for proper access. 
+Methods: SetLoss which allows the user to set a loss function. The loss will be a pointer to an object derived from LossFunction. AddLayer, which adds a layer to the netwok, a pointer to an object derived from Layer.
+Predict, which maps an input vector to an output vector using the defined network. Propagate backward, which takes the gradient of the loss and backpropogates. 
+Train, which uses downhill gradient decent to update the network paremeters and minimize the loss. 
+Get layer, a method which return a layer. Used for testing.

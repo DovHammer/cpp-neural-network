@@ -46,6 +46,13 @@ Vector VectorTimesScalar(Vector& a, double b){
 	}
 	return out;
 
+}
 
-
+Vector MakeVector(const std::vector<double>& a){
+    Vector r(a.size());
+    // makes a Vector out of a std::vector. For NN class.
+    for (int i = 0; i < a.size(); ++i){
+        r(i) = a[i];
+    }
+    return r;
 }
