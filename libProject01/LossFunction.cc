@@ -48,3 +48,27 @@ Vector BinaryCrossEntropy::Gradient(Vector& T, Vector& P){
     }
     return grad;
 }
+
+double CategoricalCrossEntropy::Evaluate(Vector& T, Vector& P){
+    double out = 0.0;
+    const double tiny = 1e-12;
+    // - sum(T_i * ln P_i)
+    for (int i =0; i < T.size(); ++i){
+        double p = P(i);
+        if (p<tiny) p = tiny;
+        out -= T(i) * std::log(p);
+    }
+    return out;
+}
+
+Vector CategoricalCrossEntropy::Gradient(Vector &T, Vector &P){
+    Vector grad(T.size());
+    const double tiny = 1e-12;
+    // dL/dPi = -T_i/P_i
+    for (int i = 0; i < T.size(); ++i){
+        double p = P(i);
+        if (p<tiny) p = tiny;
+        grad(i) = -T(i)/P(i);
+    }
+    return grad;
+}

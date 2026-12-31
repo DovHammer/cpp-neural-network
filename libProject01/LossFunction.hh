@@ -29,3 +29,12 @@ class BinaryCrossEntropy : public LossFunction{
         double Evaluate(Vector& T, Vector& P) override;
         Vector Gradient(Vector& T, Vector& P) override;
 };
+
+class CategoricalCrossEntropy : public LossFunction{
+    public:
+    CategoricalCrossEntropy() = default;
+    ~CategoricalCrossEntropy() = default;
+
+    double Evaluate(Vector& T, Vector& P) override;
+    Vector Gradient( Vector& T, Vector& P) override;
+};
