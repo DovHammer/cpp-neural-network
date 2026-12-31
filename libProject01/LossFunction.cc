@@ -40,7 +40,7 @@ Vector BinaryCrossEntropy::Gradient(Vector& T, Vector& P){
     //calculates the gradient, grad_i = [R_i_T - R_i_p/R_i_P*(1-R_i_P)]
     for (int i = 0; i <T.size(); ++i){
         double p = P(i);
-        const double tiny = 1e-16;
+        const double tiny = 1e-12;
         if (p<tiny) p = tiny;
         if (p> 1.0-tiny) p = 1.0-tiny;
         grad(i) = p-T(i);
@@ -68,7 +68,7 @@ Vector CategoricalCrossEntropy::Gradient(Vector &T, Vector &P){
     for (int i = 0; i < T.size(); ++i){
         double p = P(i);
         if (p<tiny) p = tiny;
-        grad(i) = -T(i)/P(i);
+        grad(i) = -T(i)/p;
     }
     return grad;
 }
