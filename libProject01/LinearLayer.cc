@@ -12,7 +12,8 @@ LinearLayer::LinearLayer(int inputs, int outputs, int seed){
 
     //Initialize with random numbers from -1 to 1
     std::ranlux48 prng(seed);
-    std::uniform_real_distribution<double> uniform(-1.0,1.0);
+    double limit = std::sqrt(6.0/inputs);
+    std::uniform_real_distribution<double> uniform(-limit, limit);
 
     for(int r = 0; r< outputs; ++r){
         this->biases(r) = uniform(prng);

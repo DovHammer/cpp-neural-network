@@ -70,6 +70,36 @@ Vector& Sigmoid::PropagateBackward(Vector& gd, double learningRate){
 
 }
 
+//Softmax
+
+//s_i(v) = e^v_i / sum [e^v_j]
+Vector& Softmax::PropagateForward(Vector& in){
+	inputResponse = in;
+	outputResponse = in;
+
+	double m = in(0);
+	for (int i = 1; i < in.size(); ++i) m= std::max(m,in(i));
+
+	double sum = 0.0;
+	for (int i = 0; i<in.size(); ++i){
+		outputResponse(i) = std::exp(in(i) - m); // prevents overflow
+		sum += outputResponse(i);
+	}
+	for (int i = 0; i < in.size() ; ++i) outputResponse(i) = outputResponse(i)/sum;
+	return outputResponse;
+	
+}
+
+Vector& Softmax::PropagateBackward(Vector& gd, double learningRate){
+	downstreamGradient = gd;
+	layerGradient = gd;
+
+	double s = 0;
+	for (int i = 0 ; i < gd.size(); ++i) s+= outputResponse(i) * gd(i);
+	for (int i = 0; i < gd.size(); ++i) layerGradient(i) = outputResponse(i) * (gd(i)-s);
+	return layerGradient;
+}
+
 
 
 

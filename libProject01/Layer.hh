@@ -58,5 +58,11 @@ class Sigmoid : public Layer{
 		Vector& PropagateBackward(Vector& gradchain, double learningRate =0.0) override ; 
 };
 
+class Softmax : public Layer{
+	public:
+		Vector& PropagateForward(Vector& in) override;
+		Vector& PropagateBackward(Vector& gradchain, double learningRate = 0.0) override;
+};
+
 
 
