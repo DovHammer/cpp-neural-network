@@ -38,6 +38,17 @@ int main(){
     //Gradient Check
     if (std::abs(grad(0)+2.0) >0.1) return 1;
 
+    CategoricalCrossEntropy cce;
+    truth(0) = 1.0;
+    pred(0) = 0.5;
+    loss = cce.Evaluate(truth, pred);
+    grad = cce.Gradient(truth,pred);
+    std::cout << truth(0) << " " << pred(0) << " " << loss << " " << grad(0) << std::endl;
+    //Evaluate check
+    if (std::abs(loss-0.69) > 0.01) return 1;
+    //Gradient Check
+    if (std::abs(grad(0)+2.0) >0.1) return 1;
+
     return 0;
 }
 
