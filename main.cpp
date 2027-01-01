@@ -11,10 +11,10 @@ int main(void){
 
 	
     ///Data Set
-    Data trainX = LoadImages("train-images-idx3-ubyte");
-    Data trainY = LoadLabels("train-labels-idx1-ubyte");
-    Data testX = LoadImages("t10k-images-idx3-ubyte");
-    Data testY = LoadLabels("t10k-labels-idx1-ubyte");
+    Data trainX = LoadImages("data/train-images-idx3-ubyte");
+    Data trainY = LoadLabels("data/train-labels-idx1-ubyte");
+    Data testX = LoadImages("data/t10k-images-idx3-ubyte");
+    Data testY = LoadLabels("data/t10k-labels-idx1-ubyte");
 
     ///////////////// Network 
 
@@ -31,7 +31,9 @@ int main(void){
 
     ////////////////// Training
 
-    for (int e = 0; e < 10; ++e){
+    for (int e = 0; e < 3; ++e){
+
+
         double loss = network.Train(trainX, trainY, 1, 0.01);
 
         int correct = 0;
