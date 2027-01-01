@@ -59,6 +59,9 @@ Methods: Func applies the logistic exponential function. Deriv applies the deriv
 
 Tests: Tested for proper size and output of the function and gradient output vectors.
 
+### Softmax
+The class is constructed by default. Has methods for applying a Softmax function and calculating the derivative. 
+
 ### Linear Layer
 A derived class from Layer. Fully connected layer with a matrix for weights and a vector for biases.
 
@@ -105,9 +108,13 @@ GetLayer, a method which returns a layer. Used for testing.
 Tests: Tested by training a simple neural network on a randomly generated dataset with known weights.
 
 ### MainXor
-The final network which simulates the XOR gate. Uses Binary Cross Entropy loss function, ReLU for middle layers, and Sigmoid for final layer (to force outputs between 0 and 1).
+A network which simulates the XOR gate. Uses Binary Cross Entropy loss function, ReLU for middle layers, and Sigmoid for final layer (to force outputs between 0 and 1).
 
 The training data was created explicitly. Network is declared and training is completed. Results in an accurate prediction (to a couple of decimal points).
+
+### Main
+The final network which classifies digits using the MNIST dataset. Uses Softmax and Categorical Cross Entropy. 
+The training data was uploaded. The model trained for 10 epochs, reaching 97.34% after 5 epochs. 
 
 ## Build and Run
 ```bash
