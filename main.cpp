@@ -31,7 +31,7 @@ int main(void){
 
     ////////////////// Training
 
-    for (int e = 0; e < 3; ++e){
+    for (int e = 0; e < 10; ++e){
 
 
         double loss = network.Train(trainX, trainY, 1, 0.01);
